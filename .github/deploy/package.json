@@ -1,0 +1,7 @@
+{
+  "name": "bampo-deployment",
+  "dependencies": {
+    "wrangler": "4.165.0"
+  },
+  "private": true
+}

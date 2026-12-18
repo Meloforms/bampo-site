@@ -1,0 +1,63 @@
+name: Bampo website
+on:
+  push:
+    branches-ignore: [legacy-watch]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bampo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'Meloforms/bampo-site' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: node .github/deploy/check.cjs
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.repository == 'Meloforms/bampo-site'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked deployment CLI
+        working-directory: .github/deploy
+        run: npm ci --no-fund --no-audit --ignore-scripts
+      - name: Verify the exact production files
+        env:
+          BAMPO_NOTICE: ${{ secrets.BAMPO_NOTICE }}
+        run: node .github/deploy/check.cjs --prepare "$RUNNER_TEMP/website"
+      - name: Deploy static files to bampo-app
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -eu
+          : "${CLOUDFLARE_API_TOKEN:?Missing Pages credential}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing account}"
+          cd "$RUNNER_TEMP"
+          if ! "$GITHUB_WORKSPACE/.github/deploy/node_modules/.bin/wrangler" pages deploy website \
+            --project-name bampo-app --branch main --commit-hash "$GITHUB_SHA" \
+            --commit-message "Bampo website" > pages.log 2>&1; then
+            echo "::error::Pages upload failed. Check project, service status and production credentials."
+            grep -Eo 'code: [0-9]{3,8}' pages.log | sort -u || true
+            exit 1
+          fi
+          echo "Cloudflare accepted the static deployment."

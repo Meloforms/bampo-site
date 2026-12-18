@@ -1,0 +1,24 @@
+# Bampo
+
+> Bampo is a wooden puzzle game from Meloform. The iPhone and iPad game is in preview. The Apple Watch toy requires a paired iPhone.
+
+The game starts free with ten trips, three Moon puzzles and painting for one friend. One optional purchase unlocks the rest. No ads, tracking or account. See the app privacy policy for details about local storage and backups.
+
+## Official pages
+- [Bampo](https://bampo.app/)
+- [support](https://bampo.app/support/)
+- [privacy](https://bampo.app/privacy/)
+- [watch](https://bampo.app/watch/)
+- [about](https://bampo.app/about/)
+- [press](https://bampo.app/press/)
+- [legal](https://bampo.app/legal/)
+
+## Languages
+- [en](https://bampo.app/)
+- [nl](https://bampo.app/nl/)
+- [fr](https://bampo.app/fr/)
+- [de](https://bampo.app/de/)
+- [es](https://bampo.app/es/)
+- [it](https://bampo.app/it/)
+- [pt-BR](https://bampo.app/pt-br/)
+- [ja](https://bampo.app/ja/)

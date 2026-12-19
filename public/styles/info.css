@@ -15,6 +15,7 @@ p{margin:.7em 0}
 .lead{font-size:1.23em;font-weight:650}
 a{color:#15599c;font-weight:700;text-underline-offset:.2em}
 .shop img{border-radius:0;max-width:100%;object-fit:contain}
+.requirements{font-size:.96rem;line-height:1.45;color:#415474;margin-top:1rem}
 .fine{font-size:.85rem;margin-top:3em}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:22px}
 .gallery img{width:100%;height:auto;display:block;margin-bottom:8px}
@@ -23,3 +24,27 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-top:1
 nav a{padding:5px 0;font-size:1rem}
 .locales a[aria-current]{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid #94452e;outline-offset:4px}
+
+.try{display:inline-flex;align-items:center;gap:.55em;min-height:48px;padding:.55em 1.3em;border-radius:99px;
+  background:linear-gradient(#ffe481,#ffc40b);box-shadow:inset 0 -3px #e6a700;color:#362102;font-weight:800;text-decoration:none}
+.try::before{content:"";border-block:6px solid transparent;border-left:9px solid}
+.try:hover{box-shadow:inset 0 -4px #d99200,0 5px 16px #edba3852}
+.shop{display:inline-flex;max-width:100%;vertical-align:middle}
+.now{display:block;color:#126557;font-size:1rem;margin-bottom:.3em}
+.wrist{position:relative;float:right;width:30%;aspect-ratio:730/960;margin:0 0 1rem 1rem;transform:rotate(10deg);filter:drop-shadow(0 8px 8px #25396420)}
+.wrist>img{display:block;width:100%;border-radius:0}
+.wrist div{position:absolute;left:20%;top:26%;width:51%;height:49%;overflow:hidden;border-radius:24%/20%;
+  transform:skewY(1.6deg);background:radial-gradient(ellipse 52% 12% at 50% 80%,#48243f42,transparent)}
+.wrist div img{position:absolute;width:74%;left:13%;top:12%;border-radius:0}
+@media(max-width:600px){
+  .wrist{width:24%;margin:0 0 .4rem .5rem}
+  .wrist~.lead{clear:both;font-size:1.07em;line-height:1.4}
+  .wrist~h1{font-size:clamp(1.65rem,7vw,2rem)}
+}
+@media(max-width:420px){
+  /* Reserve the localized picker's height before guide.js reveals it. */
+  header{margin:0 0 20px;gap:6px;min-height:44px}
+  header a{font-size:1.18rem;gap:6px}
+  header img{width:40px;height:40px;border-radius:12px}
+  select{height:44px;max-width:48%;padding:10px 6px}
+}

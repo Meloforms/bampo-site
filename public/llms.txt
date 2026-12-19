@@ -1,8 +1,20 @@
 # Bampo
 
-> Bampo is a wooden puzzle game from Meloform. The iPhone and iPad game is in preview. The Apple Watch toy requires a paired iPhone.
+> Bampo is made by Meloform. The iPhone and iPad puzzle game is in preview. The current App Store release is the Apple Watch toy with its iPhone companion.
 
-The game starts free with ten trips, three Moon puzzles and painting for one friend. One optional purchase unlocks the rest. No ads, tracking or account. See the app privacy policy for details about local storage and backups.
+## Puzzle game for iPhone and iPad
+A Watch is optional. Hop across wooden planks to bring friends home. Trips and Moon puzzles require no reading. At launch the game will start free with ten trips, three Moon puzzles and painting for one friend. One optional purchase includes two games for two players sharing a screen. No ads, tracking or account.
+
+- [Hop across the planks](https://bampo.app/#hop)
+- [Paint a friend](https://bampo.app/#paint)
+- [Play the seesaw together](https://bampo.app/#together)
+- [Sharing one iPad](https://bampo.app/about/#two-players)
+
+## Apple Watch toy
+A paired iPhone is required. The current app is in English and requires watchOS 11 or later and iOS 18 or later. Play and Peekaboo with one photo are free. One optional purchase adds two friends, three games and space for up to six photos.
+
+- [Setup and controls](https://bampo.app/watch/)
+- [App Store listing](https://apps.apple.com/app/id6845586870)
 
 ## Official pages
 - [Bampo](https://bampo.app/)
@@ -13,7 +25,7 @@ The game starts free with ten trips, three Moon puzzles and painting for one fri
 - [press](https://bampo.app/press/)
 - [legal](https://bampo.app/legal/)
 
-## Languages
+## Website languages
 - [en](https://bampo.app/)
 - [nl](https://bampo.app/nl/)
 - [fr](https://bampo.app/fr/)

@@ -26,6 +26,7 @@ for (const f of files) {
   assert(/^[a-zA-Z0-9._+/-]+$/.test(f));
   assert(/\.(html|css|avif|png|jpg|ico|svg|m4a|txt|xml|webmanifest)$/.test(f) ||
     /^scripts\/([a-z]+\.[0-9a-f]{12}|guide|encode_card)\.js$/.test(f) ||
+    ['a/gameplay/bampo-540.mp4','a/gameplay/bampo-864.mp4'].includes(f) ||
     ['_headers','_redirects'].includes(f),'Unexpected deployment file');
   const bytes = fs.readFileSync(path.join(base, f));
   assert(bytes.length <= 25*1024*1024 && hash(bytes)===metadata.files[f], 'Invalid size or digest '+f);

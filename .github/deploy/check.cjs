@@ -40,6 +40,9 @@ for(const [file,digest] of Object.entries({
   for(const prefix of ['/','/a/'])assert(redirects.includes(prefix + file + ' /' + file.split('.')[0] + '/ 301'));
 }
 assert(read('robots.txt').includes('Sitemap: https://bampo.app/sitemap.xml'));
+// Bampo 1.1 has been on the App Store since 21 December 2026. A preview release must never replace it, not even
+// one prepared from an old source checkout: this check runs there too, and again before every deployment.
+const banner = '<meta name="apple-itunes-app" content="app-id=6845586870">';
 const urls = [];
 const notices = new Map();
 for(const lang of languages) {
@@ -50,6 +53,8 @@ for(const lang of languages) {
     const html = read(file);
     assert(html.includes('<html lang="'+lang+'"') && html.includes('rel="canonical" href="'+url+'"'),file);
     assert(!html.includes('noindex'),file);
+    assert.equal(html.split(banner).length,2,'Preview blocked. No App Store banner in '+file);
+    if(!page) assert(html.includes('data-release="1"') && html.includes('/badges/'+lang+'.svg'),'Preview blocked. The game is switched off in '+file);
     if(page==='legal/') {
       for(const field of noticeFields) assert.equal(html.split(marker(field)).length,2,file);
       notices.set(file,lang);
@@ -58,7 +63,7 @@ for(const lang of languages) {
   }
 }
 assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),urls.sort());
-console.log('Verified static files, Watch compatibility, 56 pages and sitemap.');
+console.log('Verified static files, Watch compatibility, the live game on 56 pages and sitemap.');
 if (process.argv[2]==='--prepare') {
   // Write into an isolated runner directory only after validating the public tree.
   const dest = process.argv[3];
